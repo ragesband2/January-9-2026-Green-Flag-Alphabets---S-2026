@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Flag Alphabets - S 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0d8ef;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .table-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        th {
+            background: rgba(0, 0, 0, 0.2);
+            font-size: 1.2rem;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .word-cell {
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .word-cell:hover {
+            color: #ffd700;
+            transform: scale(1.05);
+        }
+        
+        .word-cell:active {
+            transform: scale(0.98);
+        }
+        
+        .image-container {
+            width: 100px;
+            height: 100px;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 0 auto;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+            filter: hue-rotate(0deg) saturate(100%);
+        }
+        
+        .image-container img:hover {
+            filter: hue-rotate(30deg) saturate(150%);
+            box-shadow: 0 0 20px #ffd700, 0 0 40px #ff8c00;
+            transform: scale(1.1);
+        }
+        
+        .speaking-indicator {
+            display: none;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 71, 87, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 71, 87, 0);
+            }
+        }
+        
+        .controls {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .voice-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .voice-toggle.active {
+            background: #4CAF50;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #a0d8ef;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            th, td {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            
+            .image-container {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Green Flag Alphabets</h1>
+        <div class="subtitle">S 2026</div>
+    </header>
+    
+    <div class="container">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Salita</th>
+                        <th>Larawan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="word-cell" data-voice="female">Sex</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/sex123/200/200.jpg" alt="Sex"></div></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="word-cell" data-voice="male">Sila lang wala ng iba</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/sila456/200/200.jpg" alt="Sila lang wala ng iba"></div></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="word-cell" data-voice="female">Single safe</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/single789/200/200.jpg" alt="Single safe"></div></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="word-cell" data-voice="male">Sinira ni third party ex love letters niya sakin</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/third012/200/200.jpg" alt="Sinira ni third party ex love letters niya sakin"></div></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td class="word-cell" data-voice="female">Strong</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/strong345/200/200.jpg" alt="Strong"></div></td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td class="word-cell" data-voice="male">Successful</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/success678/200/200.jpg" alt="Successful"></div></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td class="word-cell" data-voice="female">Susugal sa kabila</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/susugal901/200/200.jpg" alt="Susugal sa kabila"></div></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td class="word-cell" data-voice="male">Sila mag-adjust bahala sila</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/adjust234/200/200.jpg" alt="Sila mag-adjust bahala sila"></div></td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td class="word-cell" data-voice="female">Sya nakipagbreak ako makikipagbreak</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/break567/200/200.jpg" alt="Sya nakipagbreak ako makikipagbreak"></div></td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td class="word-cell" data-voice="male">Stay</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/stay890/200/200.jpg" alt="Stay"></div></td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td class="word-cell" data-voice="female">Sira utak ni ex burado ka na</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/sira123/200/200.jpg" alt="Sira utak ni ex burado ka na"></div></td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td class="word-cell" data-voice="male">Sasagutin na kita</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/sasagutin456/200/200.jpg" alt="Sasagutin na kita"></div></td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td class="word-cell" data-voice="female">Sagot ko oo tayo na</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/sagot789/200/200.jpg" alt="Sagot ko oo tayo na"></div></td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td class="word-cell" data-voice="male">Satisfied with them</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/satisfied012/200/200.jpg" alt="Satisfied with them"></div></td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td class="word-cell" data-voice="female">Single safe</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/singlesafe345/200/200.jpg" alt="Single safe"></div></td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td class="word-cell" data-voice="male">Sweet</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/sweet678/200/200.jpg" alt="Sweet"></div></td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td class="word-cell" data-voice="female">Simple</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/simple901/200/200.jpg" alt="Simple"></div></td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td class="word-cell" data-voice="male">Sarap</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/sarap234/200/200.jpg" alt="Sarap"></div></td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td class="word-cell" data-voice="female">Solve ang problema</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/solve567/200/200.jpg" alt="Solve ang problema"></div></td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td class="word-cell" data-voice="male">Saludo</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/saludo890/200/200.jpg" alt="Saludo"></div></td>
+                    </tr>
+                    <tr>
+                        <td>21</td>
+                        <td class="word-cell" data-voice="female">Sarado chapter ni ex focus sa bago</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/sarado123/200/200.jpg" alt="Sarado chapter ni ex focus sa bago"></div></td>
+                    </tr>
+                    <tr>
+                        <td>22</td>
+                        <td class="word-cell" data-voice="male">Saturated savor moments</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/saturated456/200/200.jpg" alt="Saturated savor moments"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="controls">
+            <button class="voice-toggle" id="femaleVoiceToggle">Boses ng Babae</button>
+            <button class="voice-toggle" id="maleVoiceToggle">Boses ng Lalaki</button>
+            <button class="voice-toggle" id="stopAll">Huwag Magsalita</button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2026 Green Flag Alphabets - S Edition</p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for speech synthesis support
+            if ('speechSynthesis' in window) {
+                const wordCells = document.querySelectorAll('.word-cell');
+                const femaleVoiceToggle = document.getElementById('femaleVoiceToggle');
+                const maleVoiceToggle = document.getElementById('maleVoiceToggle');
+                const stopAllButton = document.getElementById('stopAll');
+                
+                let femaleVoice = null;
+                let maleVoice = null;
+                let currentVoiceType = 'both'; // 'female', 'male', or 'both'
+                
+                // Load voices
+                function loadVoices() {
+                    const voices = speechSynthesis.getVoices();
+                    
+                    // Find Filipino/Tagalog voices if available
+                    // If not available, use default female and male voices
+                    femaleVoice = voices.find(voice => 
+                        voice.name.includes('Filipino') || 
+                        voice.name.includes('Tagalog') || 
+                        voice.name.includes('female') ||
+                        voice.name.includes('Female')
+                    ) || voices.find(voice => voice.name.includes('Google US English Female'));
+                    
+                    maleVoice = voices.find(voice => 
+                        voice.name.includes('Filipino') || 
+                        voice.name.includes('Tagalog') || 
+                        voice.name.includes('male') ||
+                        voice.name.includes('Male')
+                    ) || voices.find(voice => voice.name.includes('Google US English Male'));
+                    
+                    // If no specific gender voices found, use any available voice
+                    if (!femaleVoice && voices.length > 0) {
+                        femaleVoice = voices[0];
+                    }
+                    
+                    if (!maleVoice && voices.length > 1) {
+                        maleVoice = voices[1];
+                    } else if (!maleVoice && voices.length > 0) {
+                        maleVoice = voices[0];
+                    }
+                }
+                
+                // Run once initially
+                loadVoices();
+                
+                // Chrome loads voices asynchronously
+                if (speechSynthesis.onvoiceschanged !== undefined) {
+                    speechSynthesis.onvoiceschanged = loadVoices;
+                }
+                
+                // Add click event to word cells
+                wordCells.forEach(cell => {
+                    // Add speaking indicator
+                    const indicator = document.createElement('div');
+                    indicator.className = 'speaking-indicator';
+                    indicator.textContent = '🔊';
+                    cell.style.position = 'relative';
+                    cell.appendChild(indicator);
+                    
+                    cell.addEventListener('click', function() {
+                        const text = this.textContent.trim();
+                        const voiceType = this.getAttribute('data-voice');
+                        
+                        // Stop any ongoing speech
+                        speechSynthesis.cancel();
+                        
+                        // Create new speech utterance
+                        const utterance = new SpeechSynthesisUtterance(text);
+                        
+                        // Set language to Filipino/Tagalog if available
+                        utterance.lang = 'fil-PH';
+                        
+                        // Set voice based on data attribute and current settings
+                        if (voiceType === 'female' && femaleVoice && (currentVoiceType === 'female' || currentVoiceType === 'both')) {
+                            utterance.voice = femaleVoice;
+                        } else if (voiceType === 'male' && maleVoice && (currentVoiceType === 'male' || currentVoiceType === 'both')) {
+                            utterance.voice = maleVoice;
+                        } else if (currentVoiceType === 'female' && femaleVoice) {
+                            utterance.voice = femaleVoice;
+                        } else if (currentVoiceType === 'male' && maleVoice) {
+                            utterance.voice = maleVoice;
+                        } else if (currentVoiceType === 'both') {
+                            // Use the voice specified in data-attribute or default
+                            utterance.voice = voiceType === 'female' && femaleVoice ? femaleVoice : maleVoice;
+                        }
+                        
+                        // Set speech parameters
+                        utterance.rate = 0.9;
+                        utterance.pitch = 1.0;
+                        utterance.volume = 1.0;
+                        
+                        // Show speaking indicator
+                        indicator.style.display = 'block';
+                        
+                        // Handle speech events
+                        utterance.onstart = function() {
+                            indicator.style.display = 'block';
+                        };
+                        
+                        utterance.onend = function() {
+                            indicator.style.display = 'none';
+                        };
+                        
+                        utterance.onerror = function(event) {
+                            console.error('Speech error:', event);
+                            indicator.style.display = 'none';
+                        };
+                        
+                        // Speak the text
+                        speechSynthesis.speak(utterance);
+                    });
+                });
+                
+                // Voice toggle buttons
+                femaleVoiceToggle.addEventListener('click', function() {
+                    if (currentVoiceType === 'female') {
+                        currentVoiceType = 'both';
+                        this.classList.remove('active');
+                        maleVoiceToggle.classList.remove('active');
+                    } else {
+                        currentVoiceType = 'female';
+                        this.classList.add('active');
+                        maleVoiceToggle.classList.remove('active');
+                    }
+                });
+                
+                maleVoiceToggle.addEventListener('click', function() {
+                    if (currentVoiceType === 'male') {
+                        currentVoiceType = 'both';
+                        this.classList.remove('active');
+                        femaleVoiceToggle.classList.remove('active');
+                    } else {
+                        currentVoiceType = 'male';
+                        this.classList.add('active');
+                        femaleVoiceToggle.classList.remove('active');
+                    }
+                });
+                
+                // Stop all speech
+                stopAllButton.addEventListener('click', function() {
+                    speechSynthesis.cancel();
+                    document.querySelectorAll('.speaking-indicator').forEach(indicator => {
+                        indicator.style.display = 'none';
+                    });
+                });
+            } else {
+                // Speech synthesis not supported
+                const controls = document.querySelector('.controls');
+                controls.innerHTML = '<p>Ang text-to-speech ay hindi suportado sa iyong browser. Subukan ang isang modernong browser.</p>';
+            }
+        });
+    </script>
+</body>
+</html>
